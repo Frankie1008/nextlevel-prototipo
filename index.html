@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NextLevel — Prototipo</title>
+  <style>
+    :root {
+      --bg:#0f1220; --card:#171a2e; --accent:#6c7cff; --text:#eaeaf7; --muted:#9aa0c3;
+    }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial; background:var(--bg); color:var(--text); }
+    header { position:sticky; top:0; z-index:10; background:#0c0f1b; border-bottom:1px solid #22273f; }
+    .nav { max-width:1100px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; padding:12px 16px; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.2px; }
+    .brand .logo { width:28px; height:28px; background:linear-gradient(135deg, var(--accent), #3ec6ff); border-radius:6px; }
+    .menu { display:flex; gap:14px; flex-wrap:wrap; }
+    .menu a { color:var(--muted); text-decoration:none; padding:8px 10px; border-radius:8px; transition:.2s; }
+    .menu a.active, .menu a:hover { color:var(--text); background:#141732; }
+    .container { max-width:1100px; margin:0 auto; padding:22px 16px 60px; }
+    section { display:none; }
+    section.active { display:block; }
+
+    /* Hero */
+    .hero { display:grid; grid-template-columns: 1.2fr .8fr; gap:24px; align-items:center; }
+    .hero-card { background:var(--card); border:1px solid #22273f; padding:22px; border-radius:16px; }
+    .hero h1 { margin:0 0 8px; font-size:32px; }
+    .hero p { margin:0 0 18px; color:var(--muted); }
+    .cta { display:flex; gap:10px; }
+    .btn { background:var(--accent); color:white; border:none; padding:10px 14px; border-radius:10px; cursor:pointer; font-weight:600; }
+    .btn.sec { background:#23274a; color:#cbd1ff; border:1px solid #2c325a; }
+    .kbd { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; background:#12142a; border:1px solid #262b4e; color:#cbd1ff; padding:8px 10px; border-radius:10px; }
+
+    /* Cards grid */
+    .grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap:16px; }
+    .card { background:var(--card); border:1px solid #22273f; border-radius:14px; padding:16px; }
+    .card h3 { margin:4px 0 6px; font-size:18px; }
+    .badge { display:inline-block; font-size:12px; color:#cbd1ff; background:#1c2042; border:1px solid #2b3060; padding:4px 8px; border-radius:999px; }
+
+    /* Table */
+    table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid #22273f; border-radius:14px; overflow:hidden; }
+    th, td { padding:12px; text-align:left; border-bottom:1px solid #22273f; }
+    th { background:#141732; color:#cbd1ff; font-weight:700; }
+    tr:hover td { background:#16193a; }
+
+    /* Profile */
+    .profile { display:grid; grid-template-columns: 160px 1fr; gap:18px; align-items:start; background:var(--card); border:1px solid #22273f; border-radius:16px; padding:18px; }
+    .avatar { width:160px; height:160px; border-radius:14px; background:linear-gradient(135deg,#6c7cff,#3ec6ff); display:grid; place-items:center; color:#0f1220; font-weight:800; font-size:42px; }
+    .statlist { display:grid; grid-template-columns: repeat(3, 1fr); gap:10px; margin-top:10px; }
+    .stat { background:#151839; border:1px solid #22273f; border-radius:12px; padding:12px; }
+    .stat .label { color:#9aa0c3; font-size:12px; }
+    .stat .value { font-size:18px; font-weight:700; }
+
+    /* Form */
+    form { display:grid; gap:10px; background:var(--card); border:1px solid #22273f; border-radius:16px; padding:16px; }
+    input, select, textarea { width:100%; padding:10px; border-radius:10px; border:1px solid #2a3056; background:#12142a; color:#eaeaf7; }
+    textarea { min-height:100px; resize:vertical; }
+    .note { color:#9aa0c3; font-size:13px; }
+
+    footer { padding:24px 16px; border-top:1px solid #22273f; color:#9aa0c3; text-align:center; }
+    @media (max-width:840px) { .hero { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+        <div class="brand">
+            <img src="logo.png" alt="Logo NextLevel" style="width:32px; height:32px; border-radius:6px;"/>
+            <span style="font-size:18px; font-weight:700;">NextLevel</span>
+        </div>
+
+
+      <div class="menu" id="menu">
+        <a href="#inicio" data-route="inicio" class="active">Inicio</a>
+        <a href="#torneos" data-route="torneos">Torneos</a>
+        <a href="#ranking" data-route="ranking">Ranking</a>
+        <a href="#perfil" data-route="perfil">Perfil</a>
+        <a href="#contacto" data-route="contacto">Contacto</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+<!-- Inicio -->
+<section id="inicio" class="active">
+  <div class="hero">
+    <div class="hero-card">
+      <!-- Logo principal más grande y centrado -->
+      <div style="text-align:center;">
+        <img src="logo.png" alt="Logo NextLevel" style="width:180px; margin-bottom:20px; border-radius:12px;"/>
+      </div>
+
+      <!-- Título más impactante -->
+      <h1 style="font-size:36px; margin-top:0;">NextLevel: Torneos, Ranking y Comunidad Gamer</h1>
+
+      <!-- Descripción más larga y atractiva -->
+      <p style="font-size:17px; color:#cbd1ff;">
+        Bienvenido a <strong>NextLevel</strong>, la plataforma donde los gamers compiten en torneos semanales, ganan premios reales y escalan posiciones en un ranking transparente.  
+        Elige tu juego favorito, crea tu perfil, y demuestra que eres un verdadero gamer total.  
+        ¡Únete a la comunidad y sube al siguiente nivel!
+      </p>
+
+      <!-- Botones de acción -->
+      <div class="cta">
+        <button class="btn" data-route="torneos">Ver torneos</button>
+        <button class="btn sec" data-route="ranking">Ver ranking</button>
+      </div>
+    </div>
+
+    <!-- Puedes mantener el otro hero-card si lo estás usando -->
+    ...
+  </div>
+</section>
+
+
+
+    <!-- Torneos -->
+<section id="torneos">
+  <h2>Torneos disponibles</h2>
+  <p class="note">Elige tu juego y participa en eventos semanales y mensuales.</p>
+  <div class="grid">
+    
+    <!-- Clash Royale -->
+    <div class="card">
+      <img src="clash royale.png" alt="Clash Royale" style="width:100%; border-radius:10px; margin-bottom:10px;"/>
+      <h3>Clash Royale — Copa Amazónica</h3>
+      <p class="note">Juego de estrategia en tiempo real con cartas y batallas 1v1.</p>
+      <p class="note">Frecuencia: Semanal · Premio: Premios en efectivo</p>
+      <span class="badge">Inscripciones abiertas</span>
+    </div>
+
+    <!-- Valorant -->
+    <div class="card">
+      <img src="valorant.png" alt="Valorant" style="width:100%; border-radius:10px; margin-bottom:10px;"/>
+      <h3>Valorant — Night Rush</h3>
+      <p class="note">Shooter táctico 5v5 con habilidades únicas por agente.</p>
+      <p class="note">Frecuencia: Semanal · Premio: Gift cards + efectivo</p>
+      <span class="badge">Inscripciones abiertas</span>
+    </div>
+
+    <!-- Free Fire -->
+    <div class="card">
+      <img src="free fire.png" alt="Free Fire" style="width:100%; border-radius:10px; margin-bottom:10px;"/>
+      <h3>Free Fire — Jungle Arena</h3>
+      <p class="note">Battle royale rápido y dinámico para dispositivos móviles.</p>
+      <p class="note">Frecuencia: Mensual · Premio: Accesorios gamer</p>
+      <span class="badge">Próximamente</span>
+    </div>
+
+    <!-- Fortnite -->
+    <div class="card">
+      <img src="fornite.png" alt="Fortnite" style="width:100%; border-radius:10px; margin-bottom:10px;"/>
+      <h3>Fortnite — Build Masters</h3>
+      <p class="note">Battle royale con construcción, skins y eventos en vivo.</p>
+      <p class="note">Frecuencia: Semanal · Premio: Efectivo + insignias</p>
+      <span class="badge">Inscripciones abiertas</span>
+    </div>
+
+    <!-- FC 25 -->
+    <div class="card">
+      <img src="fifa.png" alt="FC 25" style="width:100%; border-radius:10px; margin-bottom:10px;"/>
+      <h3>FC 25 — Weekend League</h3>
+      <p class="note">Simulador de fútbol competitivo con torneos semanales.</p>
+      <p class="note">Frecuencia: Semanal · Premio: Efectivo</p>
+      <span class="badge">Inscripciones abiertas</span>
+    </div>
+
+    <!-- Mobile Legends -->
+    <div class="card">
+      <img src="moba.png" alt="Mobile Legends" style="width:100%; border-radius:10px; margin-bottom:10px;"/>
+      <h3>Mobile Legends — Legends Cup</h3>
+      <p class="note">MOBA 5v5 con héroes, habilidades y estrategia en equipo.</p>
+      <p class="note">Frecuencia: Mensual · Premio: Insignias digitales</p>
+      <span class="badge">Próximamente</span>
+    </div>
+
+  </div>
+</section>
+
+
+    <!-- Ranking -->
+<section id="ranking">
+  <h2>Ranking por juego</h2>
+  <p class="note">Clasificación de jugadores en cada título disponible en NextLevel.</p>
+
+  <!-- Clash Royale -->
+  <h3>🏆 Clash Royale</h3>
+  <table>
+    <thead>
+      <tr><th>#</th><th>Jugador</th><th>Puntos</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>MysticWolf</td><td>320</td></tr>
+      <tr><td>2</td><td>CardMaster</td><td>295</td></tr>
+      <tr><td>3</td><td>ElixirKing</td><td>280</td></tr>
+      <tr><td>4</td><td>RoyalCrusher</td><td>265</td></tr>
+      <tr><td>5</td><td>ClashTitan</td><td>250</td></tr>
+      <tr><td>6</td><td>ZapLord</td><td>240</td></tr>
+      <tr><td>7</td><td>TowerBreaker</td><td>230</td></tr>
+      <tr><td>8</td><td>NeoLegend</td><td>220</td></tr>
+      <tr><td>9</td><td>GoblinRush</td><td>210</td></tr>
+      <tr><td>10</td><td>DarkKnight</td><td>200</td></tr>
+    </tbody>
+  </table>
+
+  <!-- Valorant -->
+  <h3>🔫 Valorant</h3>
+  <table>
+    <thead>
+      <tr><th>#</th><th>Jugador</th><th>Puntos</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>ShadowKiller</td><td>340</td></tr>
+      <tr><td>2</td><td>SniperQueen</td><td>325</td></tr>
+      <tr><td>3</td><td>PhantomRush</td><td>310</td></tr>
+      <tr><td>4</td><td>ViperStrike</td><td>295</td></tr>
+      <tr><td>5</td><td>PixelMaster</td><td>280</td></tr>
+      <tr><td>6</td><td>HeadshotHero</td><td>270</td></tr>
+      <tr><td>7</td><td>AgentZero</td><td>260</td></tr>
+      <tr><td>8</td><td>TurboPlayer</td><td>250</td></tr>
+      <tr><td>9</td><td>SmokeHunter</td><td>240</td></tr>
+      <tr><td>10</td><td>FlashStorm</td><td>230</td></tr>
+    </tbody>
+  </table>
+
+  <!-- Free Fire -->
+  <h3>🔥 Free Fire</h3>
+  <table>
+    <thead>
+      <tr><th>#</th><th>Jugador</th><th>Puntos</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>FireStorm</td><td>330</td></tr>
+      <tr><td>2</td><td>JungleSniper</td><td>315</td></tr>
+      <tr><td>3</td><td>FFChampion</td><td>300</td></tr>
+      <tr><td>4</td><td>BulletRain</td><td>285</td></tr>
+      <tr><td>5</td><td>SniperQueen</td><td>270</td></tr>
+      <tr><td>6</td><td>TurboPlayer</td><td>260</td></tr>
+      <tr><td>7</td><td>DragonSlayer</td><td>250</td></tr>
+      <tr><td>8</td><td>BlazeHunter</td><td>240</td></tr>
+      <tr><td>9</td><td>GhostRunner</td><td>230</td></tr>
+      <tr><td>10</td><td>NeoLegend</td><td>220</td></tr>
+    </tbody>
+  </table>
+
+  <!-- Fortnite -->
+  <h3>🛠️ Fortnite</h3>
+  <table>
+    <thead>
+      <tr><th>#</th><th>Jugador</th><th>Puntos</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>BuildMaster</td><td>350</td></tr>
+      <tr><td>2</td><td>DarkPhoenix</td><td>330</td></tr>
+      <tr><td>3</td><td>TurboBuilder</td><td>310</td></tr>
+      <tr><td>4</td><td>StormRider</td><td>295</td></tr>
+      <tr><td>5</td><td>FireStorm</td><td>280</td></tr>
+      <tr><td>6</td><td>SkySniper</td><td>270</td></tr>
+      <tr><td>7</td><td>NeoLegend</td><td>260</td></tr>
+      <tr><td>8</td><td>PixelMaster</td><td>250</td></tr>
+      <tr><td>9</td><td>GhostRunner</td><td>240</td></tr>
+      <tr><td>10</td><td>MysticWolf</td><td>230</td></tr>
+    </tbody>
+  </table>
+
+  <!-- FC 25 -->
+  <h3>⚽ FC 25</h3>
+  <table>
+    <thead>
+      <tr><th>#</th><th>Jugador</th><th>Puntos</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>ProGamerX</td><td>360</td></tr>
+      <tr><td>2</td><td>TurboPlayer</td><td>340</td></tr>
+      <tr><td>3</td><td>GoalMachine</td><td>320</td></tr>
+      <tr><td>4</td><td>FCChampion</td><td>300</td></tr>
+      <tr><td>5</td><td>NeoLegend</td><td>285</td></tr>
+      <tr><td>6</td><td>PixelMaster</td><td>270</td></tr>
+      <tr><td>7</td><td>DarkPhoenix</td><td>260</td></tr>
+      <tr><td>8</td><td>MysticWolf</td><td>250</td></tr>
+      <tr><td>9</td><td>DragonSlayer</td><td>240</td></tr>
+      <tr><td>10</td><td>SniperQueen</td><td>230</td></tr>
+    </tbody>
+  </table>
+
+  <!-- Mobile Legends -->
+  <h3>⚔️ Mobile Legends</h3>
+  <table>
+    <thead>
+      <tr><th>#</th><th>Jugador</th><th>Puntos</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>DragonSlayer</td><td>340</td></tr>
+      <tr><td>2</td><td>MysticWolf</td><td>325</td></tr>
+      <tr><td>3</td><td>MobaMaster</td><td>310</td></tr>
+      <tr><td>4</td><td>HeroHunter</td><td>295</td></tr>
+      <tr><td>5</td><td>SniperQueen</td><td>280</td></tr>
+      <tr><td>6</td><td>NeoLegend</td><td>270</td></tr>
+      <tr><td>7</td><td>TurboPlayer</td><td>260</td></tr>
+      <tr><td>8</td><td>DarkPhoenix</td><td>250</td></tr>
+      <tr><td>9</td><td>PixelMaster</td><td>240</td></tr>
+      <tr><td>10</td><td>GhostRunner</td><td>230</td></tr>
+    </tbody>
+  </table>
+
+</section>
+
+
+    <!-- Perfil -->
+<section id="perfil">
+  <h2>Perfil de jugador</h2>
+  <div class="profile">
+    <!-- Foto real del jugador -->
+    <img src="frank.png" alt="Foto de NeoLegend" style="width:160px; height:160px; border-radius:14px; object-fit:cover;"/>
+
+    <div>
+      <h3>NeoLegend</h3>
+      <p class="note">Gamer total — Compite en Clash Royale, Valorant y Free Fire.</p>
+
+      <div class="statlist">
+        <div class="stat">
+          <div class="label">Juego favorito</div>
+          <div class="value">Clash Royale</div>
+        </div>
+        <div class="stat">
+          <div class="label">Puntos totales</div>
+          <div class="value">285</div>
+        </div>
+        <div class="stat">
+          <div class="label">Posición actual</div>
+          <div class="value">5</div>
+        </div>
+      </div>
+
+      <!-- Insignias con imágenes -->
+      <div style="margin-top:12px;">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+          <img src="pro gamer.png" alt="Insignia Pro Gamer" style="width:24px; height:24px;"/>
+          <span class="badge">Insignia: Jugador de la semana</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <img src="clash royale.png" alt="Logo Clash Royale" style="width:24px; height:24px;"/>
+          <span class="badge">Top 10 Clash Royale</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+    <!-- Contacto -->
+    <section id="contacto">
+      <h2>Contacto y sugerencias</h2>
+      <p class="note">Cuéntanos qué mejorarías para que NextLevel sea más útil para ti.</p>
+      <form id="formContacto">
+        <label>
+          Nombre
+          <input type="text" name="nombre" placeholder="Tu nombre" required/>
+        </label>
+        <label>
+          Correo
+          <input type="email" name="correo" placeholder="tucorreo@ejemplo.com" required/>
+        </label>
+        <label>
+          Juego favorito
+          <select name="juego">
+            <option>Clash Royale</option>
+            <option>Valorant</option>
+            <option>Free Fire</option>
+            <option>Fortnite</option>
+            <option>FC 25</option>
+            <option>Mobile Legends</option>
+          </select>
+        </label>
+        <label>
+          Sugerencias
+          <textarea name="sugerencias" placeholder="Escribe tus ideas o mejoras..."></textarea>
+        </label>
+        <button class="btn" type="submit">Enviar</button>
+        <p class="note" id="formMsg" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    NextLevel — Prototipo HTML. Hecho para validación y demostración.
+  </footer>
+
+  <script>
+    // Datos ficticios
+    const torneos = [
+      { nombre: "Clash Royale — Copa Amazónica", fecha: "Semanal", premio: "Premios en efectivo", estado: "Inscripciones abiertas" },
+      { nombre: "Valorant — Night Rush", fecha: "Semanal", premio: "Gift cards + efectivo", estado: "Inscripciones abiertas" },
+      { nombre: "Free Fire — Jungle Arena", fecha: "Mensual", premio: "Accesorios gamer", estado: "Próximamente" },
+      { nombre: "Fortnite — Build Masters", fecha: "Semanal", premio: "Efectivo + insignias", estado: "Inscripciones abiertas" },
+      { nombre: "FC 25 — Weekend League", fecha: "Semanal", premio: "Efectivo", estado: "Inscripciones abiertas" },
+      { nombre: "Mobile Legends — Legends Cup", fecha: "Mensual", premio: "Insignias digitales", estado: "Próximamente" },
+    ];
+
+    const ranking = [
+      { jugador: "ShadowKiller", juego: "Valorant", puntos: 250 },
+      { jugador: "ProGamerX", juego: "FC 25", puntos: 220 },
+      { jugador: "DarkPhoenix", juego: "Fortnite", puntos: 200 },
+      { jugador: "MysticWolf", juego: "Clash Royale", puntos: 180 },
+      { jugador: "DragonSlayer", juego: "Mobile Legends", puntos: 160 },
+      { jugador: "SniperQueen", juego: "Free Fire", puntos: 150 },
+      { jugador: "PixelMaster", juego: "Valorant", puntos: 130 },
+      { jugador: "TurboPlayer", juego: "FC 25", puntos: 120 },
+      { jugador: "FireStorm", juego: "Fortnite", puntos: 100 },
+      { jugador: "NeoLegend", juego: "Clash Royale", puntos: 90 },
+    ];
+
+    // Navegación SPA muy simple
+    const sections = Array.from(document.querySelectorAll("section"));
+    const menuLinks = Array.from(document.querySelectorAll("[data-route]"));
+
+    function show(route) {
+      sections.forEach(s => s.classList.toggle("active", s.id === route));
+      menuLinks.forEach(a => a.classList.toggle("active", a.dataset.route === route));
+      history.replaceState(null, "", `#${route}`);
+    }
+
+    // Enlaces del menú y botones CTA
+    document.addEventListener("click", (e) => {
+      const t = e.target.closest("[data-route]");
+      if (t) {
+        e.preventDefault();
+        show(t.dataset.route);
+      }
+    });
+
+    // Inicializar según hash
+    const initial = location.hash.replace("#","") || "inicio";
+    show(initial);
+
+    // Render torneos
+    const grid = document.getElementById("torneosGrid");
+    torneos.forEach(t => {
+      const el = document.createElement("div");
+      el.className = "card";
+      el.innerHTML = `
+        <h3>${t.nombre}</h3>
+        <p class="note">Frecuencia: ${t.fecha} · Premio: ${t.premio}</p>
+        <span class="badge">${t.estado}</span>
+      `;
+      grid.appendChild(el);
+    });
+
+    // Render ranking
+    const tbody = document.querySelector("#rankingTable tbody");
+    ranking.forEach((r, i) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${i+1}</td>
+        <td>${r.jugador}</td>
+        <td>${r.juego}</td>
+        <td>${r.puntos}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    // Actualizar perfil (ejemplo: NeoLegend desde ranking)
+    const neo = ranking.find(r => r.jugador === "NeoLegend");
+    if (neo) {
+      document.getElementById("favGame").textContent = neo.juego;
+      document.getElementById("totalPoints").textContent = neo.puntos;
+      document.getElementById("currentRank").textContent = ranking.findIndex(r => r.jugador === "NeoLegend") + 1;
+    }
+
+    // Formulario (demo sin backend)
+    const form = document.getElementById("formContacto");
+    const formMsg = document.getElementById("formMsg");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+      formMsg.textContent = `Gracias, ${data.nombre}. Recibimos tu sugerencia para ${data.juego}.`;
+      form.reset();
+      setTimeout(() => { formMsg.textContent = ""; }, 4000);
+    });
+  </script>
+</body>
+</html>
